@@ -109,7 +109,7 @@ function EpisodeRow({ ep }) {
                         </div>
                       )}
                     </div>
-                    <span className="text-[0.6rem] text-gray-500 text-center leading-tight line-clamp-2">
+                    <span className="text-[0.75rem] text-gray-500 text-center leading-tight line-clamp-2">
                       {g.name}
                     </span>
                   </div>
@@ -137,7 +137,7 @@ function EpisodeList({ seasons }) {
 
   return (
     <div>
-      <h2 className="text-[1.8rem] font-bold mb-[20px] text-white border-l-4 border-[#00c3ff] pl-[15px]">
+      <h2 className="text-[1.8rem] font-bold mb-[20px] text-white">
         Episodes
       </h2>
 

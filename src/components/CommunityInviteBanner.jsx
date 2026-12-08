@@ -29,7 +29,7 @@ function CommunityInviteBanner() {
 
       <div className="relative z-10 max-w-[1200px] ml-auto flex items-center">
         {/* LEFT — Content */}
-        <div className="w-full md:w-1/2 px-5 md:px-14 py-10 md:py-24 flex flex-col gap-4">
+        <div className="w-full md:w-1/2 px-4 md:px-8 py-10 md:py-24 flex flex-col gap-4">
           <h3 className="text-xl md:text-2xl lg:text-3xl font-bold text-white leading-tight">
             Your Watchlist, Shared.
           </h3>
@@ -55,10 +55,15 @@ function CommunityInviteBanner() {
             <img 
               src={moviesGridImg} 
               alt="" 
+              loading="lazy"
+              decoding="async"
               className="w-full h-full object-cover object-center opacity-50 lg:opacity-100 transition-opacity duration-700"
-              style={{ 
-                maskImage: "linear-gradient(to right, transparent 0%, black 50%)", 
-                WebkitMaskImage: "linear-gradient(to right, transparent 0%, black 50%)" 
+              style={{
+                // fade in from the left AND out at the top and bottom, so the image melts into the page
+                maskImage: "linear-gradient(to right, transparent 0%, black 50%), linear-gradient(to bottom, transparent 0%, black 25%, black 75%, transparent 100%)",
+                WebkitMaskImage: "linear-gradient(to right, transparent 0%, black 50%), linear-gradient(to bottom, transparent 0%, black 25%, black 75%, transparent 100%)",
+                maskComposite: "intersect",
+                WebkitMaskComposite: "source-in",
               }}
             />
           </div>

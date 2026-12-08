@@ -35,7 +35,7 @@ function ReviewsSection({ reviews }) {
     <div>
       {/* Header */}
       <div className="flex items-center justify-between mb-[20px]">
-        <h2 className="text-[1.8rem] font-bold text-white border-l-4 border-[#00c3ff] pl-[15px] m-0">
+        <h2 className="text-[1.8rem] font-bold text-white m-0">
           Reviews
           <span className="text-[1rem] font-normal text-gray-400 ml-[12px]">
             ({reviews.length})
