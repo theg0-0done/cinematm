@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import { useParams } from "react-router-dom";
 import { FaStar } from "react-icons/fa";
-import Loading from "../components/Loading";
+import { CollectionPageSkeleton } from "../components/PageSkeletons";
 import MovieCard from "../components/MovieCard";
 
 const API_KEY = import.meta.env.VITE_TMDB_API_KEY;
@@ -29,7 +29,7 @@ function CollectionPage() {
     window.scrollTo(0, 0);
   }, [id]);
 
-  if (loading) return <Loading />;
+  if (loading) return <CollectionPageSkeleton />; // grey blocks shaped like the page while it loads
   if (!collection)
     return (
       <div className="text-white text-center mt-32 text-2xl font-bold">
@@ -44,7 +44,7 @@ function CollectionPage() {
         <div
           className="absolute top-0 left-0 w-full h-[70vh] bg-cover bg-center opacity-35 z-0"
           style={{
-            backgroundImage: `url(https://image.tmdb.org/t/p/original${collection.backdrop_path})`,
+            backgroundImage: `url(https://image.tmdb.org/t/p/w1280${collection.backdrop_path})`,
             maskImage: "linear-gradient(to bottom, rgba(0,0,0,1) 50%, rgba(0,0,0,0) 100%)",
             WebkitMaskImage: "linear-gradient(to bottom, rgba(0,0,0,1) 50%, rgba(0,0,0,0) 100%)",
           }}
@@ -95,7 +95,7 @@ function CollectionPage() {
 
         {/* Movies grid */}
         <div>
-          <h2 className="text-[1.2rem] lg:text-[1.8rem] font-bold mb-8 text-white border-l-4 border-[#00c3ff] pl-[15px]">
+          <h2 className="text-[1.2rem] lg:text-[1.8rem] font-bold mb-8 text-white">
             All Movies in the Collection
           </h2>
           <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3 md:gap-4">

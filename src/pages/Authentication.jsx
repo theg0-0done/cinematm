@@ -1,83 +1,103 @@
 import { useParams, Link } from "react-router-dom";
+import { FcGoogle } from "react-icons/fc";
+import { FaFacebook } from "react-icons/fa";
 import moviesGridImg from "../assets/movies grid.jfif";
 
+const inputCls =
+  "w-full h-12 rounded-full border border-white/15 bg-black/30 text-white text-[16px] px-5 outline-none transition-colors placeholder:text-gray-500 focus:border-[#00c3ff]";
+
+/** Social sign-in buttons: shown for the layout, not connected yet. */
+function SocialButton({ icon, label }) {
+  return (
+    <button
+      type="button"
+      title="Coming soon"
+      onClick={(e) => e.preventDefault()}
+      className="press w-full h-12 flex items-center justify-center gap-3 rounded-full border border-white/15 bg-white/[0.06] text-white font-semibold text-[0.95rem] hover:bg-white/[0.1]"
+    >
+      {icon}
+      {label}
+    </button>
+  );
+}
+
+/** Sign in / sign up: one screen, no scrolling, no footer. */
 function Authentication() {
   const { method } = useParams();
   const isRegister = method === "register";
+  const action = isRegister ? "Sign up" : "Sign in";
 
   return (
-    <section className="relative min-h-screen lg:mt-[10vh] flex items-center justify-center p-4">
-      {/* Background Image Grid */}
-      <div 
-        className="absolute inset-0 z-0 overflow-hidden"
+    <section className="relative h-[100dvh] overflow-hidden flex items-center justify-center px-4 pt-16 pb-4">
+      {/* Background image grid */}
+      <div
+        className="absolute inset-0 z-0"
+        aria-hidden="true"
         style={{
           backgroundImage: `url('${moviesGridImg}')`,
-          backgroundSize: 'cover',
-          backgroundPosition: 'center',
-          filter: 'brightness(0.4)',
-          maskImage: "linear-gradient(to bottom, transparent, black 10%, black 90%, transparent)",
-          WebkitMaskImage: "linear-gradient(to bottom, transparent, black 10%, black 90%, transparent)"
+          backgroundSize: "cover",
+          backgroundPosition: "center",
+          filter: "brightness(0.35)",
+          maskImage: "linear-gradient(to bottom, transparent, black 15%, black 85%, transparent)",
+          WebkitMaskImage: "linear-gradient(to bottom, transparent, black 15%, black 85%, transparent)",
         }}
-      >
-        <div className="absolute inset-0 bg-black/20" />
-      </div>
+      />
 
-      <div className="relative z-10 w-full max-w-[450px] p-8 md:p-16 rounded-[4px] bg-black/40 backdrop-blur-[5px] rounded-xl flex flex-col gap-8 shadow-2xl">
-        <h1 className="text-3xl font-bold text-white text-left border-l-4 border-[#00c3ff] pl-[15px]">
-          {isRegister ? "Sign Up" : "Sign In"}
-        </h1>
+      <div className="relative z-10 w-full max-w-[420px] max-h-full overflow-y-auto overscroll-contain px-6 py-7 md:px-10 md:py-9 rounded-2xl bg-black/50 backdrop-blur-md border border-white/10 flex flex-col gap-5 shadow-2xl">
+        <h1 className="text-[1.75rem] md:text-3xl font-bold text-white text-center">{action}</h1>
 
-        <form className="flex flex-col gap-4 w-full">
-          <div className="flex flex-col gap-4">
-            <input
-              type="text"
-              placeholder="Email or phone number"
-              className="w-full rounded-full border border-[var(--accent-blue)] bg-black/20 text-white outline-none p-4 rounded-[4px] transition-all"
-            />
-            <input
-              type="password"
-              placeholder="Password"
-              className="w-full rounded-full border border-[var(--accent-blue)] bg-black/20 text-white outline-none p-4 rounded-[4px] transition-all"
-            />
-            {isRegister && (
-              <input
-                type="password"
-                placeholder="Confirm Password"
-                className="w-full rounded-full border border-[var(--accent-blue)] bg-black/20 text-white outline-none p-4 rounded-[4px] transition-all"
-              />
-            )}
-          </div>
+        {/* Social sign-in (not connected yet) */}
+        <div className="flex flex-col gap-3">
+          <SocialButton icon={<FcGoogle size={20} aria-hidden="true" />} label="Continue with Google" />
+          <SocialButton icon={<FaFacebook size={20} className="text-[#1877F2]" aria-hidden="true" />} label="Continue with Facebook" />
+        </div>
 
-          <button
-            type="submit"
-            className="w-full rounded-full bg-[var(--accent-blue)] hover:bg-[var(--accent-hover)] text-white font-bold py-3 mt-6 rounded-[4px] transition-all duration-300"
-          >
-            {isRegister ? "Sign Up" : "Sign In"}
-          </button>
+        <div className="flex items-center gap-3 text-[0.8rem] text-gray-500" aria-hidden="true">
+          <span className="flex-1 h-px bg-white/10" />
+          or
+          <span className="flex-1 h-px bg-white/10" />
+        </div>
+
+        <form className="flex flex-col gap-3 w-full" onSubmit={(e) => e.preventDefault()}>
+          <input type="email" autoComplete="email" aria-label="Email" placeholder="Email" className={inputCls} />
+          <input
+            type="password"
+            autoComplete={isRegister ? "new-password" : "current-password"}
+            aria-label="Password"
+            placeholder="Password"
+            className={inputCls}
+          />
+          {isRegister && (
+            <input type="password" autoComplete="new-password" aria-label="Confirm password" placeholder="Confirm password" className={inputCls} />
+          )}
 
           {!isRegister && (
-            <div className="flex items-center justify-between text-[#b3b3b3] text-sm mt-2">
+            <div className="flex items-center justify-between text-[#b3b3b3] text-[0.85rem] px-1">
               <label className="flex items-center gap-2 cursor-pointer">
-                <input type="checkbox" className="w-4 h-4 accent-[#b3b3b3]" defaultChecked />
+                <input type="checkbox" className="w-4 h-4 accent-[#00c3ff]" defaultChecked />
                 <span>Remember me</span>
               </label>
               <a href="#" className="hover:underline">Forgot password?</a>
             </div>
           )}
+
+          <button
+            type="submit"
+            className="press w-full h-12 rounded-full bg-[var(--accent-blue)] hover:bg-[var(--accent-hover)] text-white font-bold mt-1 transition-colors"
+          >
+            {action}
+          </button>
         </form>
 
-        <div className="flex flex-col gap-4 mt-4">
-          <p className="text-[#737373] text-base">
-            {isRegister ? "Already have an account?" : "New to CinemaTM?"}
-            <Link
-              to={isRegister ? "/authenticate/log-in" : "/authenticate/register"}
-              className="text-white hover:underline ml-2"
-              onClick={() => window.scrollTo({ top: 0 })}
-            >
-              {isRegister ? "Sign in now" : "Sign up now"}
-            </Link>
-          </p>
-        </div>
+        <p className="text-[#8a8a8a] text-[0.9rem] text-center">
+          {isRegister ? "Already have an account?" : "New to CinemaTM?"}
+          <Link
+            to={isRegister ? "/authenticate/log-in" : "/authenticate/register"}
+            className="text-white font-semibold hover:underline ml-2"
+          >
+            {isRegister ? "Sign in" : "Sign up"}
+          </Link>
+        </p>
       </div>
     </section>
   );

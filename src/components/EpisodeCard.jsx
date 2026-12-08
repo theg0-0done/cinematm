@@ -21,7 +21,7 @@ function EpisodeCard({ ep }) {
           <strong className="text-white text-sm lg:text-base line-clamp-2">{ep.name}</strong>
         </p>
 
-        <div className="flex justify-between items-center text-[10px] lg:text-sm text-gray-400 mt-1">
+        <div className="flex justify-between items-center text-[12px] lg:text-sm text-gray-400 mt-1">
           {Date() > ep.air_date && <p>{ep.runtime} min</p>}
           <p>
             {Date() < ep.air_date && "Coming In: "} {formatDate(ep.air_date)}

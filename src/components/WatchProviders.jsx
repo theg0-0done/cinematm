@@ -77,7 +77,7 @@ function WatchProviders({ id, type }) {
   return (
     <div>
       <div className="flex items-center justify-between mb-4 flex-wrap gap-3">
-        <h2 className="text-[1.8rem] font-bold text-white border-l-4 border-[#00c3ff] pl-[15px]">
+        <h2 className="text-[1.8rem] font-bold text-white">
           Where to Watch
         </h2>
         <select

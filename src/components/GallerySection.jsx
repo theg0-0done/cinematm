@@ -55,9 +55,20 @@ function GallerySection({ images }) {
 
   return (
     <div>
-      <div className="flex items-center gap-3 mb-6">
-        <h2 className="text-[1.8rem] font-bold text-white border-l-4 border-[#00c3ff] pl-[15px] m-0">Gallery</h2>
-        <span className="text-[0.8rem] text-gray-500 font-medium">· {displayImages.length} photos</span>
+      {/* Title on the left, "View all" on the right, above the grid */}
+      <div className="flex items-center justify-between gap-3 mb-6">
+        <div className="flex items-center gap-3">
+          <h2 className="text-[1.8rem] font-bold text-white m-0">Gallery</h2>
+          <span className="text-[0.8rem] text-gray-500 font-medium">· {displayImages.length} photos</span>
+        </div>
+        {hasMore && (
+          <button
+            onClick={() => setShowAll(true)}
+            className="press shrink-0 h-10 px-4 rounded-full border border-white/15 bg-white/[0.06] text-[0.85rem] font-semibold text-white/85 hover:bg-white/[0.12] hover:text-white"
+          >
+            View all {allBackdrops.length} photos
+          </button>
+        )}
       </div>
 
       {/* CSS Columns Masonry */}
@@ -76,12 +87,6 @@ function GallerySection({ images }) {
           </div>
         ))}
       </div>
-
-      {hasMore && (
-        <button onClick={() => setShowAll(true)} className="mt-5 text-[0.85rem] text-gray-500 hover:text-[#00c3ff] transition-colors cursor-pointer border-none bg-transparent font-medium">
-          View All {allBackdrops.length} Images →
-        </button>
-      )}
 
       {lightboxIndex !== null && (
         <Lightbox images={displayImages} startIndex={lightboxIndex} onClose={() => setLightboxIndex(null)} />

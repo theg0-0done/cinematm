@@ -3,10 +3,10 @@ import { useState, useEffect } from "react";
 import { FaBirthdayCake, FaMapMarkerAlt, FaBriefcase, FaInstagram, FaTwitter } from "react-icons/fa";
 import MovieCard from "../components/MovieCard";
 import ImdbBadge from "../components/ImdbBadge";
-import Loading from "../components/Loading";
+import { ActorPageSkeleton } from "../components/PageSkeletons";
 
 const SectionTitle = ({ children }) => (
-  <h2 className="text-[1.2rem] lg:text-[1.8rem] font-bold mb-[20px] text-white border-l-4 border-[#00c3ff] pl-[15px]">{children}</h2>
+  <h2 className="text-[1.2rem] lg:text-[1.8rem] font-bold mb-[20px] text-white">{children}</h2>
 );
 
 const API_KEY = import.meta.env.VITE_TMDB_API_KEY;
@@ -55,7 +55,7 @@ const ActorPage = () => {
     window.scrollTo(0, 0);
   }, [id]);
 
-  if (loading) return <Loading />;
+  if (loading) return <ActorPageSkeleton />; // grey blocks shaped like the page while it loads
   if (!actor)  return <div className="text-white text-center mt-20 text-2xl font-bold">Actor not found</div>;
 
   const firstMovieYear = actor.combined_credits?.length
@@ -89,7 +89,7 @@ const ActorPage = () => {
         <div className="absolute inset-0 z-0">
           <div
             className="w-full h-full bg-cover bg-center opacity-30"
-            style={{ backgroundImage: `url(https://image.tmdb.org/t/p/original${heroBackdrop})` }}
+            style={{ backgroundImage: `url(https://image.tmdb.org/t/p/w1280${heroBackdrop})` }}
           />
           <div className="absolute inset-0 bg-gradient-to-r from-[#050505] via-[#050505]/80 to-transparent" />
           <div className="absolute inset-0 bg-gradient-to-t from-[#050505] to-transparent" />
@@ -110,15 +110,15 @@ const ActorPage = () => {
             <div className="hidden lg:flex flex-wrap justify-center md:justify-start gap-12">
               <div className="flex flex-col gap-1">
                 <span className="text-[2.5rem] font-black text-white leading-none">{careerYears}</span>
-                <span className="text-[0.6rem] font-bold text-gray-500 uppercase tracking-widest">Years of Career</span>
+                <span className="text-[0.75rem] font-bold text-gray-500 uppercase tracking-widest">Years of Career</span>
               </div>
               <div className="flex flex-col gap-1">
                 <span className="text-[2.5rem] font-black text-white leading-none">{actor.combined_credits?.length || 0}</span>
-                <span className="text-[0.6rem] font-bold text-gray-500 uppercase tracking-widest">Movies & Shows</span>
+                <span className="text-[0.75rem] font-bold text-gray-500 uppercase tracking-widest">Movies & Shows</span>
               </div>
               <div className="flex flex-col gap-1">
                 <span className="text-[2.5rem] font-black text-white leading-none">{actor.popularity?.toFixed(0)}</span>
-                <span className="text-[0.6rem] font-bold text-gray-500 uppercase tracking-widest">Popularity Score</span>
+                <span className="text-[0.75rem] font-bold text-gray-500 uppercase tracking-widest">Popularity Score</span>
               </div>
             </div>
           </div>

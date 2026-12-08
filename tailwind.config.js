@@ -23,5 +23,9 @@ export default {
     },
   },
   plugins: [],
+  // hover: styles only apply on devices that can hover, so they don't stick after a tap on phones
+  future: {
+    hoverOnlyWhenSupported: true,
+  },
 }
 

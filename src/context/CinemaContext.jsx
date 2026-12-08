@@ -1,4 +1,6 @@
 import { createContext, useEffect, useState, useRef } from "react";
+import { HISTORY_KEY, parseHistory, recordProgress, recordVisit, removeEntry } from "../lib/watchHistory";
+import { WATCHLIST_KEY, WATCHED_KEY, parseMediaList, toMediaKeys, toggleMediaKey } from "../lib/library";
 
 export const CinemaContext = createContext();
 
@@ -17,27 +19,68 @@ export function CinemaProvider({ children }) {
   const [topTv, setToptv] = useState([]);
   const [inCinema, setInCinema] = useState([]);
   const [upComing, setUpComing] = useState([]);
-  const [watchlist, setWatchlist] = useState([]);
+  // Saved in localStorage so the watchlist survives a reload.
+  const [watchlist, setWatchlist] = useState(() => {
+    try {
+      return parseMediaList(localStorage.getItem(WATCHLIST_KEY));
+    } catch {
+      return [];
+    }
+  });
+  const [watched, setWatched] = useState(() => {
+    try {
+      return parseMediaList(localStorage.getItem(WATCHED_KEY));
+    } catch {
+      return [];
+    }
+  });
   const [mvGenres, setMvGenres] = useState([]);
   const [tvGenres, setTvGenres] = useState([]);
   const [languages, setLanguages] = useState([]);
   const [recentlyWatched, setRecentlyWatched] = useState(() => {
     try {
-      const stored = localStorage.getItem("recentlyWatched");
-      return stored ? JSON.parse(stored) : [];
-    } catch (e) {
+      return parseHistory(localStorage.getItem(HISTORY_KEY));
+    } catch {
       return [];
     }
   });
 
+  useEffect(() => {
+    try {
+      localStorage.setItem(HISTORY_KEY, JSON.stringify(recentlyWatched));
+    } catch {
+      /* storage full or blocked */
+    }
+  }, [recentlyWatched]);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(WATCHLIST_KEY, JSON.stringify(toMediaKeys(watchlist)));
+    } catch {
+      /* storage full or blocked */
+    }
+  }, [watchlist]);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(WATCHED_KEY, JSON.stringify(watched));
+    } catch {
+      /* storage full or blocked */
+    }
+  }, [watched]);
+
+  const toggleWatched = (id, mediaType) => setWatched((prev) => toggleMediaKey(prev, { id, media_type: mediaType }));
+
+  const removeRecentlyWatched = (id, mediaType) => setRecentlyWatched((prev) => removeEntry(prev, id, mediaType));
+
+  // A title page was opened: move it to the front, keeping its saved episode and progress.
   const addRecentlyWatched = (item) => {
-    setRecentlyWatched((prev) => {
-      // Remove item if it already exists to put it at the beginning
-      const filtered = prev.filter((m) => m.id !== item.id);
-      const updated = [item, ...filtered].slice(0, 10);
-      localStorage.setItem("recentlyWatched", JSON.stringify(updated));
-      return updated;
-    });
+    setRecentlyWatched((prev) => recordVisit(prev, item));
+  };
+
+  // The player moved to another episode or reported how far in the viewer is.
+  const updateWatchProgress = (id, mediaType, patch) => {
+    setRecentlyWatched((prev) => recordProgress(prev, id, mediaType, patch));
   };
 
   const containerRef = useRef(null);
@@ -244,6 +287,10 @@ export function CinemaProvider({ children }) {
         languages,
         recentlyWatched,
         addRecentlyWatched,
+        updateWatchProgress,
+        removeRecentlyWatched,
+        watched,
+        toggleWatched,
       }}
     >
       {children}
